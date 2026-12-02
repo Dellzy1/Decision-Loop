@@ -19,7 +19,7 @@ const en = {
   navCommunity: "Community",
   navSettings: "Settings",
   navMore: "More",
-  featAssistant: "AI Assistant",
+  featAssistant: "Loop Assistant",
   featAssistantSub: "Chat & get help",
   featSolver: "Problem Solver",
   featSolverSub: "Find real solutions",
