@@ -238,7 +238,7 @@ export default function ProblemSolver({ lang, sb, userId, isDark, onBack, onOpen
           </div>
         </div>
       </aside>
-      <div className="min-w-0 flex-1 space-y-6 px-4 py-5 sm:px-6 lg:px-8">
+      <div className="min-w-0 flex-1 space-y-6 px-4 py-5 pb-24 sm:px-6 lg:px-8 lg:pb-8">
       <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-3 lg:hidden">
         <button type="button" onClick={onBack} className="inline-flex items-center gap-2 text-xs font-medium text-slate-600"><ArrowLeft size={15}/> Decision Loop</button>
         <button type="button" onClick={onOpenSettings} aria-label="Settings" className="rounded-lg border border-slate-200 bg-white p-2 text-slate-600"><Settings size={16}/></button>
@@ -551,6 +551,8 @@ export default function ProblemSolver({ lang, sb, userId, isDark, onBack, onOpen
                 <label className="relative block sm:col-span-2"><Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"/><input type="search" value={filters.search} onChange={(e)=>setFilters({...filters,search:e.target.value})} placeholder={t.search} aria-label={t.search} className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-sm text-slate-900 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"/></label>
                 <select value={filters.category} onChange={(e)=>setFilters({...filters,category:e.target.value as Category|"all"})} aria-label={t.allCategories} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs text-slate-700"><option value="all">{t.allCategories}</option>{CATEGORIES.map(c=><option key={c} value={c}>{t.categories[c]}</option>)}</select>
                 <select value={filters.status} onChange={(e)=>setFilters({...filters,status:e.target.value as ProblemStatus|"all"})} aria-label={t.allStatuses} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs text-slate-700"><option value="all">{t.allStatuses}</option>{STATUSES.map(s=><option key={s} value={s}>{t.statuses[s]}</option>)}</select>
+                <select value={filters.priority} onChange={(e)=>setFilters({...filters,priority:e.target.value as Priority|"all"})} aria-label={t.allPriorities} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs text-slate-700"><option value="all">{t.allPriorities}</option>{(["low","medium","high"] as Priority[]).map(v=><option key={v} value={v}>{t.priorities[v]}</option>)}</select>
+                <select value={filters.sort} onChange={(e)=>setFilters({...filters,sort:e.target.value as "updated"|"priority"})} aria-label={t.sortUpdated} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs text-slate-700"><option value="updated">{t.sortUpdated}</option><option value="priority">{t.sortPriority}</option></select>
               </div>
               <div className="mt-4 divide-y divide-slate-100">
                 {loading ? <p className="py-8 text-center text-sm text-slate-500">Loading your investigations…</p> : items.length===0 ? (
@@ -599,6 +601,13 @@ export default function ProblemSolver({ lang, sb, userId, isDark, onBack, onOpen
         </div>
       )}
       </div>
+      <nav aria-label="Mobile navigation" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 items-end border-t border-slate-200 bg-white/95 px-2 pt-2 pb-2 shadow-lg backdrop-blur lg:hidden">
+        <button type="button" onClick={onBack} className="flex flex-col items-center gap-1 py-1.5 text-[10px] font-medium text-slate-500"><Home size={18}/>Home</button>
+        <button type="button" onClick={onOpenProgress} className="flex flex-col items-center gap-1 py-1.5 text-[10px] font-medium text-slate-500"><Compass size={18}/>Progress</button>
+        <button type="button" disabled aria-label="Loop Assistant not yet available" title="Loop Assistant is not yet available" className="relative -mt-5 flex flex-col items-center gap-1 py-1.5 text-[10px] font-semibold text-slate-400"><span className="flex h-12 w-12 items-center justify-center rounded-2xl border-4 border-white bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-lg"><Sparkles size={20}/></span>Loop</button>
+        <button type="button" onClick={onOpenVault} className="flex flex-col items-center gap-1 py-1.5 text-[10px] font-medium text-slate-500"><Wallet size={18}/>Vault</button>
+        <button type="button" onClick={onOpenSettings} className="flex flex-col items-center gap-1 py-1.5 text-[10px] font-medium text-slate-500"><Settings size={18}/>Settings</button>
+      </nav>
     </div>
   );
 }
