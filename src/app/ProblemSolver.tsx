@@ -68,11 +68,10 @@ const emptyInput = (): ProblemInput => ({
 
 export default function ProblemSolver({ lang, sb, userId, isDark, onBack, onOpenCalculator, onOpenJournal, onOpenVault, onOpenProgress, onOpenSettings }: Props) {
   const t = PROBLEM_STRINGS[lang];
-  const surface = isDark ? "bg-slate-900/80 border-slate-800" : "bg-white border-slate-200";
-  const field = isDark
-    ? "bg-slate-950 border-slate-800 text-slate-100 focus:outline-none focus:border-indigo-500"
-    : "bg-slate-50 border-slate-300 text-slate-900 focus:outline-none focus:border-indigo-500";
-  const muted = isDark ? "text-slate-400" : "text-slate-600";
+  // Problem Solver uses its own light workspace theme regardless of the app's global theme.
+  const surface = "bg-white border-slate-200";
+  const field = "bg-slate-50 border-slate-300 text-slate-900 focus:outline-none focus:border-indigo-500";
+  const muted = "text-slate-600";
 
   const [items, setItems] = useState<Problem[]>([]);
   const [loading, setLoading] = useState(true);
