@@ -217,30 +217,30 @@ export default function ProblemSolver({ lang, sb, userId, isDark, onBack, onOpen
       <aside className="hidden w-[248px] shrink-0 flex-col bg-[#111b39] px-4 py-5 text-white lg:flex">
         <div className="flex items-center gap-3 border-b border-white/10 px-2 pb-6">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-500 shadow-lg shadow-indigo-950/40"><Brain size={22}/></span>
-          <div><p className="text-sm font-bold tracking-wide">DECISION LOOP</p><p className="mt-0.5 text-[10px] uppercase tracking-[0.18em] text-blue-200/70">Problem Solver</p></div>
+          <div><p className="text-sm font-bold tracking-wide">DECISION LOOP</p><p className="mt-0.5 text-[10px] uppercase tracking-[0.18em] text-blue-200/70">{t.navProblemSolver}</p></div>
         </div>
         <div className="mt-6 flex-1 space-y-1">
-          <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">Workspace</p>
-          <button type="button" onClick={onBack} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs text-slate-300 transition hover:bg-white/10"><Home size={16}/> Home</button>
-          <button type="button" aria-current="page" className="flex w-full items-center gap-3 rounded-xl border border-indigo-400/20 bg-indigo-500/20 px-3 py-2.5 text-left text-xs font-semibold text-white"><Target size={16} className="text-cyan-200"/> Problem Solver</button>
-          <button type="button" onClick={onOpenCalculator} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs text-slate-300 transition hover:bg-white/10"><Activity size={16}/> Decision Calculator</button>
-          <button type="button" onClick={onOpenJournal} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs text-slate-300 transition hover:bg-white/10"><FileText size={16}/> Assumption Journal</button>
-          <button type="button" onClick={onOpenVault} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs text-slate-300 transition hover:bg-white/10"><Wallet size={16}/> Decision Vault</button>
-          <button type="button" onClick={onOpenProgress} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs text-slate-300 transition hover:bg-white/10"><Compass size={16}/> My Progress</button>
+          <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">{t.workspace}</p>
+          <button type="button" onClick={onBack} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs text-slate-300 transition hover:bg-white/10"><Home size={16}/> {t.navHome}</button>
+          <button type="button" aria-current="page" className="flex w-full items-center gap-3 rounded-xl border border-indigo-400/20 bg-indigo-500/20 px-3 py-2.5 text-left text-xs font-semibold text-white"><Target size={16} className="text-cyan-200"/> {t.navProblemSolver}</button>
+          <button type="button" onClick={onOpenCalculator} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs text-slate-300 transition hover:bg-white/10"><Activity size={16}/> {t.navCalculator}</button>
+          <button type="button" onClick={onOpenJournal} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs text-slate-300 transition hover:bg-white/10"><FileText size={16}/> {t.navJournal}</button>
+          <button type="button" onClick={onOpenVault} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs text-slate-300 transition hover:bg-white/10"><Wallet size={16}/> {t.navVault}</button>
+          <button type="button" onClick={onOpenProgress} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs text-slate-300 transition hover:bg-white/10"><Compass size={16}/> {t.navProgress}</button>
         </div>
         <div className="space-y-1 border-t border-white/10 pt-4">
-          <button type="button" onClick={onOpenSettings} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs text-slate-300 hover:bg-white/10"><Settings size={16}/> Settings</button>
-          <button type="button" onClick={()=>setHelpOpen(v=>!v)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs text-slate-300 hover:bg-white/10"><HelpCircle size={16}/> Help & Support</button>
-          {helpOpen && <div className="rounded-xl border border-white/10 bg-white/5 p-3 text-[11px] leading-5 text-blue-100/80">Start by describing one problem clearly. Add context and the outcome you want, then save your investigation. Only the first stage is active in this release.</div>}
+          <button type="button" onClick={onOpenSettings} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs text-slate-300 hover:bg-white/10"><Settings size={16}/> {t.navSettings}</button>
+          <button type="button" onClick={()=>setHelpOpen(v=>!v)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs text-slate-300 hover:bg-white/10"><HelpCircle size={16}/> {t.navHelp}</button>
+          {helpOpen && <div className="rounded-xl border border-white/10 bg-white/5 p-3 text-[11px] leading-5 text-blue-100/80">{t.workspaceHelp}</div>}
           <div className="mt-4 overflow-hidden rounded-2xl border border-indigo-300/15 bg-gradient-to-br from-indigo-500/20 via-violet-500/15 to-cyan-400/10 p-3">
-            <p className="text-xs font-semibold text-white">Make progress with clarity</p><p className="mt-1 text-[10px] leading-4 text-blue-100/70">A structured approach helps turn uncertainty into a practical next step.</p>
+            <p className="text-xs font-semibold text-white">{t.promoTitle}</p><p className="mt-1 text-[10px] leading-4 text-blue-100/70">{t.promoText}</p>
           </div>
         </div>
       </aside>
       <div className="min-w-0 flex-1 space-y-6 px-4 py-5 pb-24 sm:px-6 lg:px-8 lg:pb-8">
       <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-3 lg:hidden">
-        <button type="button" onClick={onBack} className="inline-flex items-center gap-2 text-xs font-medium text-slate-600"><ArrowLeft size={15}/> Decision Loop</button>
-        <button type="button" onClick={onOpenSettings} aria-label="Settings" className="rounded-lg border border-slate-200 bg-white p-2 text-slate-600"><Settings size={16}/></button>
+        <button type="button" onClick={onBack} className="inline-flex items-center gap-2 text-xs font-medium text-slate-600"><ArrowLeft size={15}/> {t.navHome}</button>
+        <button type="button" onClick={onOpenSettings} aria-label={t.navSettings} className="rounded-lg border border-slate-200 bg-white p-2 text-slate-600"><Settings size={16}/></button>
       </div>
       {mode !== "list" && (
         <>
@@ -498,7 +498,7 @@ export default function ProblemSolver({ lang, sb, userId, isDark, onBack, onOpen
         <div className="space-y-6">
           <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-600">Decision Loop / Workspace</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-600">{t.navProblemSolver} / {t.workspace}</p>
               <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">{t.title}</h2>
               <p className="mt-1 max-w-2xl text-sm text-slate-500">{t.subtitle}</p>
             </div>
@@ -516,13 +516,13 @@ export default function ProblemSolver({ lang, sb, userId, isDark, onBack, onOpen
             <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border border-cyan-200/15 bg-cyan-300/10 blur-2xl" />
             <div aria-hidden="true" className="pointer-events-none absolute right-12 top-8 h-40 w-40 rounded-full border border-indigo-200/20" />
             <div className="relative max-w-2xl">
-              <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-100"><Sparkles size={13}/> Structured problem solving</p>
-              <h3 className="max-w-xl text-2xl font-bold leading-tight sm:text-3xl">Turn complex problems into clear next steps.</h3>
-              <p className="mt-3 max-w-xl text-sm leading-6 text-blue-100/90">Work through a structured investigation, keep your evidence and decisions together, and track what you have actually completed.</p>
-              <button type="button" onClick={() => openForm(null)} className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-[#172b59] transition hover:bg-blue-50">Start an investigation <ArrowRight size={16}/></button>
+              <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-100"><Sparkles size={13}/> {t.heroEyebrow}</p>
+              <h3 className="max-w-xl text-2xl font-bold leading-tight sm:text-3xl">{t.heroTitle}</h3>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-blue-100/90">{t.heroText}</p>
+              <button type="button" onClick={() => openForm(null)} className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-[#172b59] transition hover:bg-blue-50">{t.heroStart} <ArrowRight size={16}/></button>
             </div>
             <div className="relative mt-6 flex items-center gap-2 border-t border-white/15 pt-4 text-xs text-blue-100/80 sm:absolute sm:bottom-7 sm:right-8 sm:mt-0 sm:border-0 sm:pt-0">
-              <Brain size={17} className="text-cyan-200"/> <span>Evidence-led. Deliberate. Action-oriented.</span>
+              <Brain size={17} className="text-cyan-200"/> <span>{t.heroFootnote}</span>
             </div>
           </section>
 
@@ -543,7 +543,7 @@ export default function ProblemSolver({ lang, sb, userId, isDark, onBack, onOpen
           <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1.65fr)_minmax(280px,0.85fr)]">
             <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div><h3 className="text-base font-bold text-slate-900">{t.myProblems}</h3><p className="mt-1 text-xs text-slate-500">Your saved investigations and their current progress.</p></div>
+                <div><h3 className="text-base font-bold text-slate-900">{t.myProblems}</h3><p className="mt-1 text-xs text-slate-500">{t.investigationsDescription}</p></div>
                 <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">{loading ? "…" : visible.length}</span>
               </div>
               <div className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -554,7 +554,7 @@ export default function ProblemSolver({ lang, sb, userId, isDark, onBack, onOpen
                 <select value={filters.sort} onChange={(e)=>setFilters({...filters,sort:e.target.value as "updated"|"priority"})} aria-label={t.sortUpdated} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs text-slate-700"><option value="updated">{t.sortUpdated}</option><option value="priority">{t.sortPriority}</option></select>
               </div>
               <div className="mt-4 divide-y divide-slate-100">
-                {loading ? <p className="py-8 text-center text-sm text-slate-500">Loading your investigations…</p> : items.length===0 ? (
+                {loading ? <p className="py-8 text-center text-sm text-slate-500">{t.loadingInvestigations}</p> : items.length===0 ? (
                   <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-5 py-9 text-center">
                     <Target className="mx-auto text-indigo-500" size={27}/><h4 className="mt-3 text-sm font-semibold text-slate-900">{t.emptyTitle}</h4><p className="mx-auto mt-2 max-w-md text-xs leading-5 text-slate-500">{t.emptyText}</p><button type="button" onClick={()=>openForm(null)} className="mt-4 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500">{t.emptyStart}</button>
                   </div>
@@ -575,17 +575,17 @@ export default function ProblemSolver({ lang, sb, userId, isDark, onBack, onOpen
               </section>
 
               <section className="overflow-hidden rounded-2xl bg-[#121d3c] p-4 text-white shadow-sm">
-                <div className="flex items-center gap-2"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-cyan-200"><Brain size={19}/></span><div><h3 className="text-sm font-bold">Loop Assistant</h3><p className="text-[11px] text-blue-200">Context-aware assistance</p></div></div>
-                <p className="mt-3 text-xs leading-5 text-blue-100/80">Loop Assistant is not connected to this workspace yet. Your investigation data will not be sent to an unconfigured assistant.</p>
-                <span className="mt-3 inline-flex rounded-full border border-white/15 px-2.5 py-1 text-[10px] font-medium text-blue-100/70">Not yet available</span>
+                <div className="flex items-center gap-2"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-cyan-200"><Brain size={19}/></span><div><h3 className="text-sm font-bold">{t.assistantTitle}</h3><p className="text-[11px] text-blue-200">{t.assistantSubtitle}</p></div></div>
+                <p className="mt-3 text-xs leading-5 text-blue-100/80">{t.assistantUnavailable}</p>
+                <span className="mt-3 inline-flex rounded-full border border-white/15 px-2.5 py-1 text-[10px] font-medium text-blue-100/70">{t.assistantStatus}</span>
               </section>
 
               <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-                <div className="flex items-center gap-2"><BookOpen size={17} className="text-indigo-600"/><h3 className="text-sm font-bold text-slate-900">Getting started</h3></div>
+                <div className="flex items-center gap-2"><BookOpen size={17} className="text-indigo-600"/><h3 className="text-sm font-bold text-slate-900">{t.gettingStarted}</h3></div>
                 <div className="mt-3 space-y-3">
-                  <div className="flex gap-3"><span className="text-indigo-600"><Target size={16}/></span><div><p className="text-xs font-semibold text-slate-800">Describe the problem</p><p className="mt-0.5 text-[11px] leading-4 text-slate-500">Write what is happening in clear, specific terms.</p></div></div>
-                  <div className="flex gap-3"><span className="text-indigo-600"><Lightbulb size={16}/></span><div><p className="text-xs font-semibold text-slate-800">Capture what you know</p><p className="mt-0.5 text-[11px] leading-4 text-slate-500">Record relevant context and the outcome you want.</p></div></div>
-                  <div className="flex gap-3"><span className="text-indigo-600"><CheckCircle2 size={16}/></span><div><p className="text-xs font-semibold text-slate-800">Review before progressing</p><p className="mt-0.5 text-[11px] leading-4 text-slate-500">Complete the active stage before moving forward.</p></div></div>
+                  <div className="flex gap-3"><span className="text-indigo-600"><Target size={16}/></span><div><p className="text-xs font-semibold text-slate-800">{t.gettingDescribe}</p><p className="mt-0.5 text-[11px] leading-4 text-slate-500">{t.gettingDescribeText}</p></div></div>
+                  <div className="flex gap-3"><span className="text-indigo-600"><Lightbulb size={16}/></span><div><p className="text-xs font-semibold text-slate-800">{t.gettingCapture}</p><p className="mt-0.5 text-[11px] leading-4 text-slate-500">{t.gettingCaptureText}</p></div></div>
+                  <div className="flex gap-3"><span className="text-indigo-600"><CheckCircle2 size={16}/></span><div><p className="text-xs font-semibold text-slate-800">{t.gettingReview}</p><p className="mt-0.5 text-[11px] leading-4 text-slate-500">{t.gettingReviewText}</p></div></div>
                 </div>
               </section>
             </div>
@@ -594,18 +594,18 @@ export default function ProblemSolver({ lang, sb, userId, isDark, onBack, onOpen
           <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2"><div><h3 className="text-sm font-bold text-slate-900">{t.stagesHeading}</h3><p className="mt-1 text-xs text-slate-500">{t.guideHint}</p></div><span className="text-[11px] font-medium text-slate-400">8-stage framework</span></div>
             <ol className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-8">
-              {t.stageNames.map((name,i)=><li key={name} className={`rounded-xl border px-3 py-3 ${i===0?"border-indigo-200 bg-indigo-50":"border-slate-200 bg-slate-50"}`}><span className={`text-[10px] font-bold ${i===0?"text-indigo-600":"text-slate-400"}`}>0{i+1}</span><p className="mt-1 text-xs font-semibold text-slate-800">{name}</p><p className="mt-1 text-[10px] text-slate-500">{i===0?"Active":"Later stage"}</p></li>)}
+              {t.stageNames.map((name,i)=><li key={name} className={`rounded-xl border px-3 py-3 ${i===0?"border-indigo-200 bg-indigo-50":"border-slate-200 bg-slate-50"}`}><span className={`text-[10px] font-bold ${i===0?"text-indigo-600":"text-slate-400"}`}>0{i+1}</span><p className="mt-1 text-xs font-semibold text-slate-800">{name}</p><p className="mt-1 text-[10px] text-slate-500">{i===0?t.activeStage:t.stageLater}</p></li>)}
             </ol>
           </section>
         </div>
       )}
       </div>
-      <nav aria-label="Mobile navigation" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 items-end border-t border-slate-200 bg-white/95 px-2 pt-2 pb-2 shadow-lg backdrop-blur lg:hidden">
-        <button type="button" onClick={onBack} className="flex flex-col items-center gap-1 py-1.5 text-[10px] font-medium text-slate-500"><Home size={18}/>Home</button>
-        <button type="button" onClick={onOpenProgress} className="flex flex-col items-center gap-1 py-1.5 text-[10px] font-medium text-slate-500"><Compass size={18}/>Progress</button>
-        <button type="button" disabled aria-label="Loop Assistant not yet available" title="Loop Assistant is not yet available" className="relative -mt-5 flex flex-col items-center gap-1 py-1.5 text-[10px] font-semibold text-slate-400"><span className="flex h-12 w-12 items-center justify-center rounded-2xl border-4 border-white bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-lg"><Sparkles size={20}/></span>Loop</button>
-        <button type="button" onClick={onOpenVault} className="flex flex-col items-center gap-1 py-1.5 text-[10px] font-medium text-slate-500"><Wallet size={18}/>Vault</button>
-        <button type="button" onClick={onOpenSettings} className="flex flex-col items-center gap-1 py-1.5 text-[10px] font-medium text-slate-500"><Settings size={18}/>Settings</button>
+      <nav aria-label={t.workspace} className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 items-end border-t border-slate-200 bg-white/95 px-2 pt-2 pb-2 shadow-lg backdrop-blur lg:hidden">
+        <button type="button" onClick={onBack} className="flex flex-col items-center gap-1 py-1.5 text-[10px] font-medium text-slate-500"><Home size={18}/>{t.navHome}</button>
+        <button type="button" onClick={onOpenProgress} className="flex flex-col items-center gap-1 py-1.5 text-[10px] font-medium text-slate-500"><Compass size={18}/>{t.navProgress}</button>
+        <button type="button" disabled aria-label={t.assistantStatus} title={t.assistantUnavailable} className="relative -mt-5 flex flex-col items-center gap-1 py-1.5 text-[10px] font-semibold text-slate-400"><span className="flex h-12 w-12 items-center justify-center rounded-2xl border-4 border-white bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-lg"><Sparkles size={20}/></span>{t.mobileLoop}</button>
+        <button type="button" onClick={onOpenVault} className="flex flex-col items-center gap-1 py-1.5 text-[10px] font-medium text-slate-500"><Wallet size={18}/>{t.navVault}</button>
+        <button type="button" onClick={onOpenSettings} className="flex flex-col items-center gap-1 py-1.5 text-[10px] font-medium text-slate-500"><Settings size={18}/>{t.navSettings}</button>
       </nav>
     </div>
   );
