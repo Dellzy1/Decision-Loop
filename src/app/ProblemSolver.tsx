@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { Activity, ArrowRight, BookOpen, Brain, CheckCircle2, Clock3, Lightbulb, Plus, Search, ShieldAlert, Sparkles, Target } from "lucide-react";
+import { Activity, ArrowLeft, ArrowRight, BookOpen, Brain, CheckCircle2, Clock3, Compass, FileText, HelpCircle, Home, Lightbulb, Plus, Search, Settings, ShieldAlert, Sparkles, Target, Wallet } from "lucide-react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { fmt, type Lang } from "@/lib/i18n";
 import { todayKey } from "@/lib/planDates";
@@ -41,6 +41,11 @@ type Props = {
   userId: string;
   isDark: boolean;
   onBack: () => void;
+  onOpenCalculator: () => void;
+  onOpenJournal: () => void;
+  onOpenVault: () => void;
+  onOpenProgress: () => void;
+  onOpenSettings: () => void;
 };
 
 type Mode = "list" | "form" | "detail";
@@ -61,7 +66,7 @@ const emptyInput = (): ProblemInput => ({
   already_tried: "",
 });
 
-export default function ProblemSolver({ lang, sb, userId, isDark, onBack }: Props) {
+export default function ProblemSolver({ lang, sb, userId, isDark, onBack, onOpenCalculator, onOpenJournal, onOpenVault, onOpenProgress, onOpenSettings }: Props) {
   const t = PROBLEM_STRINGS[lang];
   const surface = isDark ? "bg-slate-900/80 border-slate-800" : "bg-white border-slate-200";
   const field = isDark
@@ -84,6 +89,7 @@ export default function ProblemSolver({ lang, sb, userId, isDark, onBack }: Prop
   const [saving, setSaving] = useState(false);
   const [deleteStep, setDeleteStep] = useState(false);
   const [stageError, setStageError] = useState<string | null>(null);
+  const [helpOpen, setHelpOpen] = useState(false);
 
   const today = todayKey();
   const nowMs = Date.now();
@@ -208,7 +214,35 @@ export default function ProblemSolver({ lang, sb, userId, isDark, onBack }: Prop
   const errorText = formError ? (formError === "saveError" ? t.saveError : t[formError]) : null;
 
   return (
-    <div className="space-y-6">
+    <div className="flex min-h-[calc(100vh-73px)] w-full bg-[#f5f7fc] text-slate-900">
+      <aside className="hidden w-[248px] shrink-0 flex-col bg-[#111b39] px-4 py-5 text-white lg:flex">
+        <div className="flex items-center gap-3 border-b border-white/10 px-2 pb-6">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-500 shadow-lg shadow-indigo-950/40"><Brain size={22}/></span>
+          <div><p className="text-sm font-bold tracking-wide">DECISION LOOP</p><p className="mt-0.5 text-[10px] uppercase tracking-[0.18em] text-blue-200/70">Problem Solver</p></div>
+        </div>
+        <div className="mt-6 flex-1 space-y-1">
+          <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">Workspace</p>
+          <button type="button" onClick={onBack} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs text-slate-300 transition hover:bg-white/10"><Home size={16}/> Home</button>
+          <button type="button" aria-current="page" className="flex w-full items-center gap-3 rounded-xl border border-indigo-400/20 bg-indigo-500/20 px-3 py-2.5 text-left text-xs font-semibold text-white"><Target size={16} className="text-cyan-200"/> Problem Solver</button>
+          <button type="button" onClick={onOpenCalculator} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs text-slate-300 transition hover:bg-white/10"><Activity size={16}/> Decision Calculator</button>
+          <button type="button" onClick={onOpenJournal} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs text-slate-300 transition hover:bg-white/10"><FileText size={16}/> Assumption Journal</button>
+          <button type="button" onClick={onOpenVault} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs text-slate-300 transition hover:bg-white/10"><Wallet size={16}/> Decision Vault</button>
+          <button type="button" onClick={onOpenProgress} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs text-slate-300 transition hover:bg-white/10"><Compass size={16}/> My Progress</button>
+        </div>
+        <div className="space-y-1 border-t border-white/10 pt-4">
+          <button type="button" onClick={onOpenSettings} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs text-slate-300 hover:bg-white/10"><Settings size={16}/> Settings</button>
+          <button type="button" onClick={()=>setHelpOpen(v=>!v)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs text-slate-300 hover:bg-white/10"><HelpCircle size={16}/> Help & Support</button>
+          {helpOpen && <div className="rounded-xl border border-white/10 bg-white/5 p-3 text-[11px] leading-5 text-blue-100/80">Start by describing one problem clearly. Add context and the outcome you want, then save your investigation. Only the first stage is active in this release.</div>}
+          <div className="mt-4 overflow-hidden rounded-2xl border border-indigo-300/15 bg-gradient-to-br from-indigo-500/20 via-violet-500/15 to-cyan-400/10 p-3">
+            <p className="text-xs font-semibold text-white">Make progress with clarity</p><p className="mt-1 text-[10px] leading-4 text-blue-100/70">A structured approach helps turn uncertainty into a practical next step.</p>
+          </div>
+        </div>
+      </aside>
+      <div className="min-w-0 flex-1 space-y-6 px-4 py-5 sm:px-6 lg:px-8">
+      <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-3 lg:hidden">
+        <button type="button" onClick={onBack} className="inline-flex items-center gap-2 text-xs font-medium text-slate-600"><ArrowLeft size={15}/> Decision Loop</button>
+        <button type="button" onClick={onOpenSettings} aria-label="Settings" className="rounded-lg border border-slate-200 bg-white p-2 text-slate-600"><Settings size={16}/></button>
+      </div>
       {mode !== "list" && (
         <>
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800 pb-4">
@@ -564,6 +598,7 @@ export default function ProblemSolver({ lang, sb, userId, isDark, onBack }: Prop
           </section>
         </div>
       )}
+      </div>
     </div>
   );
 }
