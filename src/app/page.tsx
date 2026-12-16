@@ -1079,8 +1079,8 @@ export default function App() {
           </aside>
         )}
 
-        <main className="flex-1 w-full max-w-5xl mx-auto p-4 sm:p-10 space-y-6">
-          {!isSidebarOpen && (
+        <main className={`flex-1 w-full ${viewState === "solver" ? "max-w-none p-0 space-y-0" : "max-w-5xl mx-auto p-4 sm:p-10 space-y-6"}`}>
+          {!isSidebarOpen && viewState !== "solver" && (
             <button
               onClick={() => setIsSidebarOpen(true)}
               className="print:hidden flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-indigo-400"
@@ -1697,6 +1697,11 @@ export default function App() {
               userId={user.id}
               isDark={isDark}
               onBack={() => setViewState("landing")}
+              onOpenCalculator={handleStartNew}
+              onOpenJournal={() => setViewState("journal")}
+              onOpenVault={() => setViewState("vault")}
+              onOpenProgress={() => setViewState("progress")}
+              onOpenSettings={() => setIsSettingsOpen(true)}
             />
           )}
 
