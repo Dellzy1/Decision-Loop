@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { Activity, ArrowRight, Bell, BookOpen, Brain, CheckCircle2, CircleHelp, Clock3, Lightbulb, Plus, Search, ShieldAlert, Sparkles, Target } from "lucide-react";
+import { Activity, ArrowRight, BookOpen, Brain, CheckCircle2, Clock3, Lightbulb, Plus, Search, ShieldAlert, Sparkles, Target } from "lucide-react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { fmt, type Lang } from "@/lib/i18n";
 import { todayKey } from "@/lib/planDates";
@@ -209,28 +209,21 @@ export default function ProblemSolver({ lang, sb, userId, isDark, onBack }: Prop
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800 pb-4">
-        <div className="space-y-1 min-w-0">
-          <button type="button" onClick={mode === "list" ? onBack : () => setMode("list")} className="text-xs text-slate-400 hover:text-slate-200">
-            ← {t.back}
-          </button>
-          <h2 className="text-2xl font-bold break-words">{t.title}</h2>
-          <p className={`text-xs ${muted}`}>{t.subtitle}</p>
-        </div>
-        {mode === "list" && (
-          <button
-            type="button"
-            onClick={() => openForm(null)}
-            className="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow"
-          >
-            {t.start}
-          </button>
-        )}
-      </div>
-
-      {notice && <p className="text-xs text-emerald-300">{notice}</p>}
-      {loadError && <p className="text-xs text-rose-300">{loadError}</p>}
+      {mode !== "list" && (
+        <>
+          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800 pb-4">
+            <div className="space-y-1 min-w-0">
+              <button type="button" onClick={() => setMode("list")} className="text-xs text-slate-400 hover:text-slate-200">
+                ← {t.back}
+              </button>
+              <h2 className="text-2xl font-bold break-words">{t.title}</h2>
+              <p className={`text-xs ${muted}`}>{t.subtitle}</p>
+            </div>
+          </div>
+          {notice && <p className="text-xs text-emerald-300">{notice}</p>}
+          {loadError && <p className="text-xs text-rose-300">{loadError}</p>}
+        </>
+      )}
 
       {/* Form: create or edit */}
       {mode === "form" && (
