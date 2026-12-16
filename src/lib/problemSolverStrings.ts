@@ -75,6 +75,38 @@ export type ProblemCopy = {
   stage1Ready: string;
   stage1NotReady: string;
   overview: string;
+  workspace: string;
+  navHome: string;
+  navProblemSolver: string;
+  navCalculator: string;
+  navJournal: string;
+  navVault: string;
+  navProgress: string;
+  navSettings: string;
+  navHelp: string;
+  workspaceHelp: string;
+  promoTitle: string;
+  promoText: string;
+  heroEyebrow: string;
+  heroTitle: string;
+  heroText: string;
+  heroStart: string;
+  heroFootnote: string;
+  investigationsDescription: string;
+  loadingInvestigations: string;
+  assistantTitle: string;
+  assistantSubtitle: string;
+  assistantUnavailable: string;
+  assistantStatus: string;
+  gettingStarted: string;
+  gettingDescribe: string;
+  gettingDescribeText: string;
+  gettingCapture: string;
+  gettingCaptureText: string;
+  gettingReview: string;
+  gettingReviewText: string;
+  activeStage: string;
+  mobileLoop: string;
   guideHint: string;
 };
 
@@ -157,6 +189,38 @@ const en: ProblemCopy = {
   stage1Ready: "Ready to mark complete: the title, description and desired outcome are filled in.",
   stage1NotReady: "To mark this stage complete, fill in the title, description and desired outcome.",
   overview: "Overview",
+  workspace: "Workspace",
+  navHome: "Home",
+  navProblemSolver: "Problem Solver",
+  navCalculator: "Decision Calculator",
+  navJournal: "Assumption Journal",
+  navVault: "Decision Vault",
+  navProgress: "My Progress",
+  navSettings: "Settings",
+  navHelp: "Help & Support",
+  workspaceHelp: "Start by describing one problem clearly. Add context and the outcome you want, then save your investigation. Only the first stage is active in this release.",
+  promoTitle: "Make progress with clarity",
+  promoText: "A structured approach helps turn uncertainty into a practical next step.",
+  heroEyebrow: "STRUCTURED PROBLEM SOLVING",
+  heroTitle: "Turn complex problems into clear next steps.",
+  heroText: "Work through a structured investigation, keep your evidence and decisions together, and track what you have actually completed.",
+  heroStart: "Start an investigation",
+  heroFootnote: "Evidence-led. Deliberate. Action-oriented.",
+  investigationsDescription: "Your saved investigations and their current progress.",
+  loadingInvestigations: "Loading your investigations…",
+  assistantTitle: "Loop Assistant",
+  assistantSubtitle: "Context-aware assistance",
+  assistantUnavailable: "Loop Assistant is not connected to this workspace yet. Your investigation data will not be sent to an unconfigured assistant.",
+  assistantStatus: "Not yet available",
+  gettingStarted: "Getting started",
+  gettingDescribe: "Describe the problem",
+  gettingDescribeText: "Write what is happening in clear, specific terms.",
+  gettingCapture: "Capture what you know",
+  gettingCaptureText: "Record relevant context and the outcome you want.",
+  gettingReview: "Review before progressing",
+  gettingReviewText: "Complete the active stage before moving forward.",
+  activeStage: "Active",
+  mobileLoop: "Loop",
   guideHint: "Each problem moves through eight stages. You decide when each stage is complete.",
 };
 
@@ -234,6 +298,38 @@ const fr: ProblemCopy = {
   stage1Ready: "Prêt à terminer : le titre, la description et le résultat souhaité sont renseignés.",
   stage1NotReady: "Pour terminer cette étape, renseignez le titre, la description et le résultat souhaité.",
   overview: "Aperçu",
+  workspace: "Espace de travail",
+  navHome: "Accueil",
+  navProblemSolver: "Résolution de problèmes",
+  navCalculator: "Calculateur de décision",
+  navJournal: "Journal des hypothèses",
+  navVault: "Coffre des décisions",
+  navProgress: "Ma progression",
+  navSettings: "Paramètres",
+  navHelp: "Aide et assistance",
+  workspaceHelp: "Commencez par décrire clairement un problème. Ajoutez le contexte et le résultat souhaité, puis enregistrez votre enquête. Seule la première étape est active dans cette version.",
+  promoTitle: "Avancez avec clarté",
+  promoText: "Une approche structurée aide à transformer l’incertitude en prochaine étape concrète.",
+  heroEyebrow: "RÉSOLUTION STRUCTURÉE DE PROBLÈMES",
+  heroTitle: "Transformez les problèmes complexes en étapes claires.",
+  heroText: "Menez une enquête structurée, rassemblez vos preuves et décisions, et suivez ce que vous avez réellement accompli.",
+  heroStart: "Commencer une enquête",
+  heroFootnote: "Fondé sur les preuves. Réfléchi. Axé sur l’action.",
+  investigationsDescription: "Vos enquêtes enregistrées et leur progression actuelle.",
+  loadingInvestigations: "Chargement de vos enquêtes…",
+  assistantTitle: "Assistant Loop",
+  assistantSubtitle: "Assistance contextuelle",
+  assistantUnavailable: "L’Assistant Loop n’est pas encore connecté à cet espace. Vos données d’enquête ne seront pas envoyées à un assistant non configuré.",
+  assistantStatus: "Pas encore disponible",
+  gettingStarted: "Pour commencer",
+  gettingDescribe: "Décrire le problème",
+  gettingDescribeText: "Décrivez clairement et précisément ce qui se passe.",
+  gettingCapture: "Noter ce que vous savez",
+  gettingCaptureText: "Consignez le contexte pertinent et le résultat souhaité.",
+  gettingReview: "Vérifier avant de continuer",
+  gettingReviewText: "Terminez l’étape active avant de passer à la suivante.",
+  activeStage: "Active",
+  mobileLoop: "Loop",
   guideHint: "Chaque problème passe par huit étapes. Vous décidez quand chaque étape est terminée.",
 };
 
@@ -311,6 +407,38 @@ const es: ProblemCopy = {
   stage1Ready: "Listo para completar: el título, la descripción y el resultado deseado están escritos.",
   stage1NotReady: "Para completar esta etapa, escribe el título, la descripción y el resultado deseado.",
   overview: "Resumen",
+  workspace: "Espacio de trabajo",
+  navHome: "Inicio",
+  navProblemSolver: "Solucionador de problemas",
+  navCalculator: "Calculadora de decisiones",
+  navJournal: "Diario de supuestos",
+  navVault: "Bóveda de decisiones",
+  navProgress: "Mi progreso",
+  navSettings: "Configuración",
+  navHelp: "Ayuda y soporte",
+  workspaceHelp: "Comienza describiendo claramente un problema. Añade contexto y el resultado que deseas y guarda tu investigación. En esta versión solo está activa la primera etapa.",
+  promoTitle: "Avanza con claridad",
+  promoText: "Un enfoque estructurado ayuda a convertir la incertidumbre en un siguiente paso práctico.",
+  heroEyebrow: "RESOLUCIÓN ESTRUCTURADA DE PROBLEMAS",
+  heroTitle: "Convierte problemas complejos en pasos claros.",
+  heroText: "Sigue una investigación estructurada, reúne tus pruebas y decisiones y registra lo que realmente has completado.",
+  heroStart: "Iniciar una investigación",
+  heroFootnote: "Basado en pruebas. Reflexivo. Orientado a la acción.",
+  investigationsDescription: "Tus investigaciones guardadas y su progreso actual.",
+  loadingInvestigations: "Cargando tus investigaciones…",
+  assistantTitle: "Asistente Loop",
+  assistantSubtitle: "Asistencia contextual",
+  assistantUnavailable: "El Asistente Loop aún no está conectado a este espacio. Los datos de tu investigación no se enviarán a un asistente sin configurar.",
+  assistantStatus: "Aún no disponible",
+  gettingStarted: "Cómo empezar",
+  gettingDescribe: "Describe el problema",
+  gettingDescribeText: "Explica lo que ocurre con términos claros y específicos.",
+  gettingCapture: "Registra lo que sabes",
+  gettingCaptureText: "Anota el contexto relevante y el resultado que deseas.",
+  gettingReview: "Revisa antes de avanzar",
+  gettingReviewText: "Completa la etapa activa antes de continuar.",
+  activeStage: "Activa",
+  mobileLoop: "Loop",
   guideHint: "Cada problema avanza por ocho etapas. Tú decides cuándo se completa cada una.",
 };
 
@@ -388,6 +516,38 @@ const pt: ProblemCopy = {
   stage1Ready: "Pronto para concluir: o título, a descrição e o resultado desejado estão preenchidos.",
   stage1NotReady: "Para concluir esta etapa, preencha o título, a descrição e o resultado desejado.",
   overview: "Visão geral",
+  workspace: "Espaço de trabalho",
+  navHome: "Início",
+  navProblemSolver: "Solucionador de problemas",
+  navCalculator: "Calculadora de decisões",
+  navJournal: "Diário de premissas",
+  navVault: "Cofre de decisões",
+  navProgress: "Meu progresso",
+  navSettings: "Configurações",
+  navHelp: "Ajuda e suporte",
+  workspaceHelp: "Comece descrevendo claramente um problema. Adicione o contexto e o resultado desejado e salve sua investigação. Apenas a primeira etapa está ativa nesta versão.",
+  promoTitle: "Avance com clareza",
+  promoText: "Uma abordagem estruturada ajuda a transformar incerteza em um próximo passo prático.",
+  heroEyebrow: "RESOLUÇÃO ESTRUTURADA DE PROBLEMAS",
+  heroTitle: "Transforme problemas complexos em etapas claras.",
+  heroText: "Conduza uma investigação estruturada, mantenha suas evidências e decisões juntas e acompanhe o que realmente concluiu.",
+  heroStart: "Iniciar investigação",
+  heroFootnote: "Baseado em evidências. Deliberado. Orientado à ação.",
+  investigationsDescription: "Suas investigações salvas e o progresso atual.",
+  loadingInvestigations: "Carregando suas investigações…",
+  assistantTitle: "Assistente Loop",
+  assistantSubtitle: "Assistência contextual",
+  assistantUnavailable: "O Assistente Loop ainda não está conectado a este espaço. Seus dados de investigação não serão enviados a um assistente não configurado.",
+  assistantStatus: "Ainda não disponível",
+  gettingStarted: "Como começar",
+  gettingDescribe: "Descreva o problema",
+  gettingDescribeText: "Escreva o que está acontecendo de forma clara e específica.",
+  gettingCapture: "Registre o que você sabe",
+  gettingCaptureText: "Registre o contexto relevante e o resultado desejado.",
+  gettingReview: "Revise antes de avançar",
+  gettingReviewText: "Conclua a etapa ativa antes de prosseguir.",
+  activeStage: "Ativa",
+  mobileLoop: "Loop",
   guideHint: "Cada problema passa por oito etapas. Você decide quando cada etapa está concluída.",
 };
 
@@ -465,6 +625,38 @@ const sw: ProblemCopy = {
   stage1Ready: "Tayari kukamilika: kichwa, maelezo na matokeo unayotaka vimejazwa.",
   stage1NotReady: "Ili kukamilisha hatua hii, jaza kichwa, maelezo na matokeo unayotaka.",
   overview: "Muhtasari",
+  workspace: "Nafasi ya kazi",
+  navHome: "Nyumbani",
+  navProblemSolver: "Kutatua Matatizo",
+  navCalculator: "Kikokotoo cha Maamuzi",
+  navJournal: "Jarida la Dhana",
+  navVault: "Hazina ya Maamuzi",
+  navProgress: "Maendeleo Yangu",
+  navSettings: "Mipangilio",
+  navHelp: "Msaada na Usaidizi",
+  workspaceHelp: "Anza kwa kueleza tatizo moja kwa uwazi. Ongeza muktadha na matokeo unayotaka, kisha hifadhi uchunguzi wako. Ni hatua ya kwanza pekee inayopatikana katika toleo hili.",
+  promoTitle: "Piga hatua kwa uwazi",
+  promoText: "Mbinu yenye mpangilio husaidia kubadilisha kutokuwa na uhakika kuwa hatua inayofuata inayotekelezeka.",
+  heroEyebrow: "UTATUZI WA MATATIZO KWA MPANGILIO",
+  heroTitle: "Badilisha matatizo magumu kuwa hatua zilizo wazi.",
+  heroText: "Fuata uchunguzi wenye mpangilio, hifadhi ushahidi na maamuzi pamoja, na fuatilia ulichokamilisha kweli.",
+  heroStart: "Anza uchunguzi",
+  heroFootnote: "Unaotegemea ushahidi. Wenye tafakari. Unaolenga vitendo.",
+  investigationsDescription: "Uchunguzi uliohifadhiwa na maendeleo yake ya sasa.",
+  loadingInvestigations: "Inapakia uchunguzi wako…",
+  assistantTitle: "Msaidizi Loop",
+  assistantSubtitle: "Msaada unaoelewa muktadha",
+  assistantUnavailable: "Msaidizi Loop bado hajaunganishwa na nafasi hii ya kazi. Data ya uchunguzi wako haitatumwa kwa msaidizi ambaye hajawekwa.",
+  assistantStatus: "Bado haipatikani",
+  gettingStarted: "Anza hapa",
+  gettingDescribe: "Eleza tatizo",
+  gettingDescribeText: "Andika kinachotokea kwa maneno yaliyo wazi na mahususi.",
+  gettingCapture: "Rekodi unachojua",
+  gettingCaptureText: "Rekodi muktadha muhimu na matokeo unayotaka.",
+  gettingReview: "Kagua kabla ya kuendelea",
+  gettingReviewText: "Kamilisha hatua inayotumika kabla ya kuendelea.",
+  activeStage: "Inatumika",
+  mobileLoop: "Loop",
   guideHint: "Kila tatizo hupitia hatua nane. Wewe ndiye unaamua hatua inapokamilika.",
 };
 
@@ -542,6 +734,38 @@ const zh: ProblemCopy = {
   stage1Ready: "可以标记为完成：标题、描述和期望结果均已填写。",
   stage1NotReady: "要标记此阶段完成，请填写标题、描述和期望结果。",
   overview: "概览",
+  workspace: "工作区",
+  navHome: "首页",
+  navProblemSolver: "问题解决器",
+  navCalculator: "决策计算器",
+  navJournal: "假设日志",
+  navVault: "决策库",
+  navProgress: "我的进度",
+  navSettings: "设置",
+  navHelp: "帮助与支持",
+  workspaceHelp: "先清楚地描述一个问题。补充背景和期望结果，然后保存调查。本版本目前仅启用第一阶段。",
+  promoTitle: "清晰推进",
+  promoText: "结构化的方法有助于将不确定性转化为切实可行的下一步。",
+  heroEyebrow: "结构化问题解决",
+  heroTitle: "将复杂问题转化为清晰的下一步。",
+  heroText: "按照结构化流程开展调查，将证据和决策集中管理，并跟踪实际完成的工作。",
+  heroStart: "开始调查",
+  heroFootnote: "以证据为依据。审慎思考。注重行动。",
+  investigationsDescription: "已保存的调查及其当前进度。",
+  loadingInvestigations: "正在加载调查…",
+  assistantTitle: "Loop 助手",
+  assistantSubtitle: "上下文感知辅助",
+  assistantUnavailable: "Loop 助手尚未连接到此工作区。你的调查数据不会发送给未配置的助手。",
+  assistantStatus: "暂不可用",
+  gettingStarted: "开始使用",
+  gettingDescribe: "描述问题",
+  gettingDescribeText: "用清晰、具体的语言写下正在发生的事情。",
+  gettingCapture: "记录已知信息",
+  gettingCaptureText: "记录相关背景和期望结果。",
+  gettingReview: "继续之前先检查",
+  gettingReviewText: "完成当前阶段后再继续。",
+  activeStage: "当前阶段",
+  mobileLoop: "Loop",
   guideHint: "每个问题会经历八个阶段。何时完成每个阶段由你决定。",
 };
 
