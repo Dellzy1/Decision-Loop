@@ -515,7 +515,8 @@ export default function ProblemSolver({ lang, sb, userId, isDark, onBack, onOpen
           <section className="relative isolate overflow-hidden rounded-[26px] bg-gradient-to-br from-[#101b3b] via-[#172b59] to-[#293b78] px-6 py-7 text-white shadow-lg sm:px-8 sm:py-9">
             <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border border-cyan-200/15 bg-cyan-300/10 blur-2xl" />
             <div aria-hidden="true" className="pointer-events-none absolute right-12 top-8 h-40 w-40 rounded-full border border-indigo-200/20" />
-            <div className="relative max-w-2xl">
+            <img src="/brain.jpg" alt="" aria-hidden="true" className="pointer-events-none absolute -right-5 top-1/2 hidden h-[92%] max-w-[46%] -translate-y-1/2 object-contain opacity-80 mix-blend-screen sm:block" />
+            <div className="relative z-10 max-w-2xl">
               <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-100"><Sparkles size={13}/> {t.heroEyebrow}</p>
               <h3 className="max-w-xl text-2xl font-bold leading-tight sm:text-3xl">{t.heroTitle}</h3>
               <p className="mt-3 max-w-xl text-sm leading-6 text-blue-100/90">{t.heroText}</p>
